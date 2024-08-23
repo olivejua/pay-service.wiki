@@ -1,18 +1,19 @@
+```sql
+create database paydb default character set utf8mb4 collate utf8mb4_unicode_ci;
+```
 
 ```sql
 CREATE TABLE users (
 	id int unsigned AUTO_INCREMENT PRIMARY KEY,
-	name varchar(50) not null,
+	name varchar(30) not null,
 	email varchar(50) not null,
 	status varchar(20) not null, -- active, withdrawn
-	current_balance decimal(15, 2) not null, -- 현재보유잔액
-	accountBank varchar(50) not null,
-	accountNumber varchar() not null,
+	current_balance decimal(15, 2) not null,
+	accountBank varchar(20) not null,
+	accountNumber varchar(50) not null,
 	created_at timestamp default current_timestamp,
-	updated_at timestamp default current_timestamp ON UPDATE CURRENT_TIMESTAMP
-)
-
-
+	updated_at timestamp default current_timestamp on update current_timestamp
+);
 ```
 
 - 결제수단은 계좌이체이며, 예금주는 유저명과 동일하다. 
