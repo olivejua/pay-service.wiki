@@ -71,13 +71,13 @@ create index status on paybacks(status);
 ```sql
 CREATE TABLE payback_policies ( 
 	id bigint AUTO_INCREMENT PRIMARY KEY, -- 페이백 정책 고유 ID 
-	name VARCHAR(255) NOT NULL, -- 정책 이름 (예: "2024년 봄 이벤트") 
+	name VARCHAR(255) NOT NULL, -- 정책 이름 
 	start_date DATETIME NOT NULL, -- 정책 시작일 
     end_date DATETIME NOT NULL, -- 정책 종료일 
     is_active tinyint(1) not null, -- 활성여부
-	rate DECIMAL(5, 2) NOT NULL, -- 페이백 비율 (예: 5.00 -> 5%) 
-	max_payback_amount bigint DEFAULT NULL, -- 최대 페이백 금액 (선택 사항) 
-	min_payment_amount bigint DEFAULT NULL, -- 정책이 적용되는 최소 결제 금액 (선택 사항) 
+	rate DECIMAL(5, 2) NOT NULL, -- 페이백 비율
+	max_payback_amount bigint DEFAULT NULL, -- 최대 페이백 금액 
+	min_payment_amount bigint DEFAULT NULL, -- 정책이 적용되는 최소 결제 금액 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, -- 정책 생성 시각 
 	updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP -- 정책 업데이트 시각 
 );
